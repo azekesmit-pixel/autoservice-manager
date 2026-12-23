@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoService Manager — СППР и реестр СТО</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+    <script src="/static/js/core.js" defer></script>
+    <script src="/static/js/settings.js" defer></script>
+    <script src="/static/js/crm.js" defer></script>
+    <script src="/static/js/sppr_ai.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-badge">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75a4.5 4.5 0 01-4.884 4.484c-1.076-.091-2.264.071-2.95.904l-7.152 8.684a2.548 2.548 0 11-3.586-3.586l8.684-7.152c.833-.686.995-1.874.904-2.95a4.5 4.5 0 016.336-4.486l-3.276 3.276a3.004 3.004 0 002.25 2.25l3.276-3.276c.256.565.398 1.192.398 1.852z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title" id="sidebar-brand-title">AutoService</div>
+                <div class="brand-sub">Manager · СППР</div>
+            </div>
+        </div>
+
+        <div class="nav-wrap">
+            <div class="nav-section">Рабочее пространство</div>
+            <nav class="nav-list" id="sidebar-nav">
+                <a data-tab="shift" class="menu-link" onclick="switchTab('shift')">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    <span>Рабочая смена</span>
+                </a>
+                <a data-tab="orders" class="menu-link active" onclick="switchTab('orders')">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                    <span>Заказ-наряды</span>
+                    <span class="menu-badge" id="nav-orders-count">0</span>
+                </a>
+                <a data-tab="analytics" class="menu-link" onclick="switchTab('analytics')">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+                    <span>Аналитика и цех</span>
+                </a>
+                <a data-tab="expert" class="menu-link" onclick="switchTab('expert')">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Экспертная оценка</span>
+                    <span class="menu-badge" id="nav-evals-count">0</span>
+                </a>
+                <a data-tab="pricelist" class="menu-link" onclick="switchTab('pricelist')">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1"/></svg>
+                    <span>Прайс-лист</span>
+                </a>
+                <a data-tab="settings" class="menu-link" onclick="switchTab('settings')">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                    <span>Настройки</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="shift-box">
+            <div class="shift-box-title"><span class="pulse-dot"></span>Смена открыта</div>
+            <div class="shift-box-sub" id="sidebar-shift-sub">09:00–19:00 · Алматы · SQLite WAL</div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="support-link" onclick="toggleSupportDrawer(true)">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                <span>ИИ-Поддержка</span>
+            </div>
+            <div class="user-card" style="cursor:pointer;" onclick="openRoleModal()" title="Сменить роль пользователя">
+                <div class="avatar" id="sidebar-avatar">АД</div>
+                <div>
+                    <div class="user-name" id="sidebar-user-name">Руководитель СТО</div>
+                    <div class="user-role" id="sidebar-user-role">Администратор</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>Автосервис</span>
+                <span>/</span>
+                <span id="breadcrumb-text" class="breadcrumb-active">Заказ-наряды</span>
+            </div>
+            <div class="topbar-right">
+                <button type="button" class="cmd-trigger" onclick="openCmdPalette()">
+                    <span>Поиск и команды</span>
+                    <kbd>Ctrl+K</kbd>
+                </button>
+                <button type="button" id="btn-admin-ops" class="topbar-btn hidden" onclick="openAdminOpsModal()" title="Журнал аудита, бэкапы БД и мастера">Аудит и БД</button>
+                <button type="button" id="theme-toggle-btn" class="topbar-btn" onclick="toggleTheme()" title="Переключить тему">Тёмная тема</button>
+                <button type="button" id="role-btn" class="topbar-btn role-chip" onclick="openRoleModal()" title="Переключить роль">Приёмщик</button>
+                <span id="header-date"></span>
+            </div>
+        </header>
+
+        <main>
+            <!-- ================= 1. РАБОЧАЯ СМЕНА ================= -->
+            <section id="tab-shift" class="tab-panel hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Рабочая смена</h1>
+                        <div class="page-sub" id="shift-subtitle">Оперативная сводка по цеху и загрузке мастеров</div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn" onclick="refreshAllData()">Обновить сводку</button>
+                        <button class="btn btn-primary" onclick="openNewModal()">+ Принять автомобиль</button>
+                    </div>
+                </div>
+
+                <div class="grid-4 mb-4" id="shift-kpis"></div>
+
+                <div class="mb-4">
+                    <div class="card-header">
+                        <div class="card-title">Загрузка мастеров</div>
+                        <div class="card-sub">Активные заказы и выручка в работе</div>
+                    </div>
+                    <div class="grid-2" id="shift-masters"></div>
+                </div>
+
+                <div class="card card-flush">
+                    <div style="padding:14px 16px; border-bottom:1px solid #e2e8f0;" class="card-header">
+                        <div>
+                            <div class="card-title">Оперативная очередь цеха</div>
+                            <div class="card-sub">Быстрый переход к заказу или расчёту стратегии в СППР</div>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>№ заказа</th>
+                                    <th>Автомобиль / Клиент</th>
+                                    <th>Мастер</th>
+                                    <th>Статус</th>
+                                    <th class="text-right">Сумма, ₸</th>
+                                    <th class="text-right">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shift-queue-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 2. ЗАКАЗ-НАРЯДЫ ================= -->
+            <section id="tab-orders" class="tab-panel">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Реестр заказ-нарядов</h1>
+                        <div class="page-sub" id="orders-subtitle"></div>
+                    </div>
+                    <button onclick="openNewModal()" class="btn btn-primary">Новый заказ</button>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="search-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                        <input type="text" id="search-input" class="input" placeholder="Поиск: № заказа, госномер, клиент, автомобиль">
+                    </div>
+                    <select id="status-filter" class="select filter-select" onchange="ordersPage=1;loadOrders()">
+                        <option value="">Все статусы</option>
+                        <option value="Диагностика">Диагностика</option>
+                        <option value="В работе">В работе</option>
+                        <option value="Ожидает запчасти">Ожидает запчасти</option>
+                        <option value="Готов к выдаче">Готов к выдаче</option>
+                        <option value="Выдан и оплачен">Выдан и оплачен</option>
+                        <option value="Отменён">Отменён</option>
+                    </select>
+                    <select id="master-filter" class="select filter-select" onchange="ordersPage=1;loadOrders()">
+                        <option value="">Все мастера</option>
+                    </select>
+                    <label id="orders-trash-wrap" class="hidden" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);cursor:pointer;">
+                        <input type="checkbox" id="orders-show-deleted" onchange="toggleShowDeleted()"> Корзина
+                    </label>
+                    <button onclick="resetFilters()" class="btn">Сбросить</button>
+                </div>
+
+                <div class="card card-flush">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px;" class="text-center"></th>
+                                    <th class="sortable" style="width:92px;" onclick="toggleOrdersSort('id')">№ <span id="sort-ind-id"></span></th>
+                                    <th>Клиент</th>
+                                    <th class="sortable" onclick="toggleOrdersSort('mileage')">Автомобиль / Пробег <span id="sort-ind-mileage"></span></th>
+                                    <th>Бюджет / СППР</th>
+                                    <th class="sortable text-right" style="width:120px;" onclick="toggleOrdersSort('total')">Сумма, ₸ <span id="sort-ind-total"></span></th>
+                                    <th class="sortable" style="width:145px;" onclick="toggleOrdersSort('status')">Статус <span id="sort-ind-status"></span></th>
+                                    <th style="width:80px;">Срок</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="orders-count"></span>
+                        <div class="pagination" id="orders-pagination"></div>
+                    </div>
+                </div>
+
+                <div id="action-bar" class="action-bar hidden">
+                    <span class="text-muted">Выбран: <span id="selected-id" class="mono fw-700" style="color:#0f172a;"></span></span>
+                    <span class="action-sep"></span>
+                    <button onclick="openEditModal()" class="btn btn-sm">Редактировать</button>
+                    <div class="dropdown-wrap" id="status-wrap">
+                        <button onclick="toggleStatusDD(event)" class="btn btn-sm">Сменить статус ▾</button>
+                        <div id="status-dd" class="dropdown-menu hidden">
+                            <button onclick="applyStatus('Диагностика')">Диагностика</button>
+                            <button onclick="applyStatus('В работе')">В работе</button>
+                            <button onclick="applyStatus('Ожидает запчасти')">Ожидает запчасти</button>
+                            <button onclick="applyStatus('Готов к выдаче')">Готов к выдаче</button>
+                            <button onclick="applyStatus('Выдан и оплачен')">Выдан и оплачен</button>
+                            <button onclick="applyStatus('Отменён')">Отменён</button>
+                        </div>
+                    </div>
+                    <button onclick="evaluateSelectedOrder()" class="btn btn-sm btn-amber-soft">Оценить в СППР</button>
+                    <button onclick="openEmailModal('order', selectedId)" class="btn btn-sm">Отправить на Email</button>
+                    <button onclick="printSelectedOrder()" class="btn btn-sm">Печать заказ-наряда</button>
+                    <button id="btn-restore-order" onclick="restoreSelected()" class="btn btn-sm btn-amber-soft hidden" style="margin-left:auto;">Восстановить заказ</button>
+                    <button id="btn-delete-order" onclick="deleteSelected()" class="btn btn-sm btn-danger" style="margin-left:auto;">В корзину</button>
+                </div>
+
+                <div id="order-details" class="card mt-3 hidden">
+                    <div class="card-header">
+                        <div class="card-title" id="detail-title"></div>
+                        <span id="detail-eval-badge" class="badge badge-emerald hidden"></span>
+                    </div>
+                    <div class="grid-2" style="font-size:12px; color:#475569;">
+                        <div>
+                            <div id="detail-work"></div>
+                            <div style="margin-top:6px;">Стоимость работ: <span id="detail-work-cost" class="mono fw-600" style="color:#0f172a;"></span></div>
+                            <div style="margin-top:6px;">Ответственный мастер: <span id="detail-master" class="fw-600" style="color:#0f172a;"></span></div>
+                        </div>
+                        <div>
+                            <div id="detail-parts"></div>
+                            <div style="margin-top:6px;">VIN: <span id="detail-vin" class="mono fw-600" style="color:#0f172a;"></span> · <span id="detail-mileage" class="mono fw-600" style="color:#0f172a;"></span> км</div>
+                            <div style="margin-top:6px;">Стратегия ремонта: <span id="detail-budget" class="fw-600" style="color:#0f172a;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 3. АНАЛИТИКА И ЦЕХ ================= -->
+            <section id="tab-analytics" class="tab-panel hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Аналитика и цех</h1>
+                        <div class="page-sub">Реальные показатели из SQLite: выручка, оплата, статусы и статистика СППР</div>
+                    </div>
+                    <div class="btn-group">
+                        <div class="preset-pills">
+                            <button class="pill-btn" data-period-btn="today" onclick="setAnalyticsPeriod('today')">Сегодня</button>
+                            <button class="pill-btn" data-period-btn="week" onclick="setAnalyticsPeriod('week')">7 дней</button>
+                            <button class="pill-btn" data-period-btn="month" onclick="setAnalyticsPeriod('month')">30 дней</button>
+                            <button class="pill-btn active" data-period-btn="all" onclick="setAnalyticsPeriod('all')">Всё время</button>
+                        </div>
+                        <button class="btn" onclick="openEmailModal('analytics')">Отправить на Email</button>
+                        <button class="btn" onclick="loadAnalytics()">Обновить</button>
+                    </div>
+                </div>
+                <div id="onedrive-warning" class="info-note hidden" style="margin-top:0;margin-bottom:12px;border-color:#f59e0b;color:#92400e;">
+                    ⚠ База данных <b>autoservice_expert.db</b> находится внутри папки <b>OneDrive</b>. Для промышленной эксплуатации рекомендуется перенести её в локальный каталог (переменная <span class="mono">AUTOSERVICE_DB_PATH</span>).
+                </div>
+
+                <div class="grid-4 mb-4" id="analytics-kpis"></div>
+
+                <div class="grid-2 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Структура выручки (Работы vs Запчасти)</div>
+                            <div class="card-sub">Текущие заказ-наряды</div>
+                        </div>
+                        <div id="analytics-donut"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Распределение по статусам</div>
+                            <div class="card-sub">Загрузка этапов ремонта</div>
+                        </div>
+                        <div id="analytics-statuses"></div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Стратегии ремонта: Заказы vs Решения СППР</div>
+                            <div class="card-sub">Сравнение выбора клиентов и рекомендаций комиссии</div>
+                        </div>
+                        <div id="analytics-abc"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Топ срабатывающих правил «ЕСЛИ–ТО»</div>
+                            <div class="card-sub">По архиву экспертных оценок</div>
+                        </div>
+                        <div id="analytics-rules"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 4. ЭКСПЕРТНАЯ ОЦЕНКА (СППР) ================= -->
+            <section id="tab-expert" class="tab-panel hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Модуль экспертной оценки и СППР</h1>
+                        <div class="page-sub">Взвешенная балльная оценка · 3 эксперта · настраиваемые веса · индекс согласованности · 8 правил ЕСЛИ–ТО</div>
+                    </div>
+                    <div class="btn-group">
+                        <button id="btn-launch-desktop" onclick="launchPySide6()" class="btn">Открыть PySide6 (Desktop)</button>
+                        <button onclick="downloadHistoryCsv()" class="btn">Экспорт CSV</button>
+                        <button onclick="runWebExpertEval()" class="btn btn-primary">Рассчитать и сохранить в SQLite</button>
+                    </div>
+                </div>
+
+                <div class="grid-2-uneven mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">1. Веса критериев и пресеты сценариев</div>
+                            <div class="btn-group">
+                                <button type="button" id="btn-open-ahp" class="btn btn-sm btn-amber-soft" onclick="openAhpModal()">МАИ (Саати)</button>
+                                <button type="button" id="btn-open-rules" class="btn btn-sm" onclick="openRulesModal()">Пороги правил</button>
+                                <span id="exp-weights-sum" class="badge badge-emerald">Сумма: 100%</span>
+                            </div>
+                        </div>
+                        <div class="preset-pills mb-3" id="exp-presets"></div>
+                        <div id="exp-weights-controls"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">2. Контекст заказ-наряда (правила «ЕСЛИ–ТО»)</div>
+                            <span class="card-sub" id="exp-experts-count">3 эксперта</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="field-label">Загрузить параметры из заказ-наряда</label>
+                            <select id="exp-order-select" class="select" onchange="applyOrderToExpertContext()">
+                                <option value="">— Ввести вручную —</option>
+                            </select>
+                        </div>
+                        <div class="modal-grid" style="margin-bottom:8px;">
+                            <div>
+                                <label class="field-label">Пробег автомобиля (км)</label>
+                                <input type="number" min="0" id="exp-mileage" value="186420" class="input mono">
+                            </div>
+                            <div>
+                                <label class="field-label">Стоимость работ (₸)</label>
+                                <input type="number" min="0" id="exp-workcost" value="35000" class="input mono">
+                            </div>
+                            <div>
+                                <label class="field-label">Срочность выполнения</label>
+                                <select id="exp-urgency" class="select">
+                                    <option value="normal">Обычная (2–3 дня)</option>
+                                    <option value="high">Высокая (срочно сегодня)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="field-label">Запрос клиента по бюджету</label>
+                                <select id="exp-budget" class="select">
+                                    <option value="B">B · Проверенные аналоги</option>
+                                    <option value="A">A · Оригинальные детали</option>
+                                    <option value="C">C · Базовый ремонт</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="exp-experts-inline" class="text-muted" style="font-size:11px;"></div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">3. Форма оценок экспертной комиссии (шкала 1–10 баллов)</div>
+                            <div class="card-sub">Ячейки с расхождением экспертов ≥ 4 баллов подсвечиваются автоматически</div>
+                        </div>
+                        <div class="btn-group">
+                            <span id="exp-conflict-pill" class="badge badge-emerald">Расхождений нет</span>
+                            <button onclick="resetExpertScores()" class="btn btn-sm">Сбросить оценки</button>
+                        </div>
+                    </div>
+                    <div id="exp-alt-tabs" class="alt-tabs"></div>
+                    <div id="exp-scores-panels" class="alt-panels table-wrap"></div>
+                </div>
+
+                <div id="web-expert-result" class="card mb-4">
+                    <div class="text-muted">Настройте веса, оценки экспертов и контекст заказа, затем нажмите <b>«Рассчитать и сохранить в SQLite»</b>. Отобразятся рейтинг, сегментированные диаграммы, радар-профиль A/B/C, согласованность комиссии и сработавшие правила «ЕСЛИ–ТО».</div>
+                </div>
+
+                <div class="card card-flush">
+                    <div style="padding:14px 16px; border-bottom:1px solid #e2e8f0;" class="card-header">
+                        <div>
+                            <div class="card-title">История экспертных оценок (SQLite)</div>
+                            <div class="card-sub">Нажмите «Загрузить», чтобы восстановить матрицу, веса и контекст прошлого расчёта</div>
+                        </div>
+                        <div class="btn-group">
+                            <input type="text" id="exp-history-search" class="input" style="width:200px;padding:4px 8px;font-size:11px;" placeholder="Поиск по истории..." oninput="loadExpertHistory(true)">
+                            <button onclick="loadExpertHistory(true)" class="btn btn-sm">Обновить</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:60px;">№</th>
+                                    <th style="width:145px;">Дата и время</th>
+                                    <th>Контекст заказа</th>
+                                    <th>Рекомендовано</th>
+                                    <th>Сработавшие правила</th>
+                                    <th class="text-right" style="width:170px;">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="exp-history-tbody">
+                                <tr><td colspan="6" class="text-center text-muted" style="padding:18px;">История загрузится при открытии раздела</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer" style="justify-content:center;">
+                        <button id="exp-history-more-btn" class="btn btn-sm hidden" onclick="loadExpertHistory(false)">Показать ещё</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 5. ПРАЙС-ЛИСТ ================= -->
+            <section id="tab-pricelist" class="tab-panel hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Прайс-лист работ и запчастей</h1>
+                        <div class="page-sub">Типовые услуги с ориентировочной стоимостью комплектов для стратегий A / B / C (SQLite)</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="openPricelistModal()">+ Добавить позицию</button>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="search-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                        <input type="text" id="price-search" class="input" placeholder="Поиск по названию работы или запчасти">
+                    </div>
+                    <div class="cat-pills" id="price-categories"></div>
+                </div>
+
+                <div class="card card-flush">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Категория</th>
+                                    <th>Работа / Комплектующие</th>
+                                    <th class="text-right">Работа, ₸</th>
+                                    <th class="text-right">A · OEM, ₸</th>
+                                    <th class="text-right">B · Аналог, ₸</th>
+                                    <th class="text-right">C · База, ₸</th>
+                                    <th class="text-center">Срок</th>
+                                    <th class="text-right" style="width:170px;">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pricelist-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="pricelist-count"></span>
+                        <span>Значения можно подставить в любой заказ-наряд при редактировании</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 6. НАСТРОЙКИ ================= -->
+            <section id="tab-settings" class="tab-panel hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Настройки системы</h1>
+                        <div class="page-sub">Управление мастерами, личными паролями, реквизитами СТО, СППР, ИИ и базой данных</div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn" onclick="openRoleModal(false)">Сменить пользователя</button>
+                    </div>
+                </div>
+
+                <div class="settings-layout">
+                    <nav class="settings-nav card card-flush">
+                        <button type="button" class="settings-nav-btn active" data-settings-pane="users" onclick="switchSettingsPane('users')">Мастера и пароли</button>
+                        <button type="button" class="settings-nav-btn" data-settings-pane="general" onclick="switchSettingsPane('general')">Общие и СТО</button>
+                        <button type="button" class="settings-nav-btn" data-settings-pane="profile" onclick="switchSettingsPane('profile')">Мой профиль</button>
+                        <button type="button" class="settings-nav-btn" data-settings-pane="sppr" onclick="switchSettingsPane('sppr')">СППР и ИИ</button>
+                        <button type="button" class="settings-nav-btn" data-settings-pane="system" onclick="switchSettingsPane('system')">База данных и аудит</button>
+                    </nav>
+
+                    <div class="settings-content">
+                        <!-- Pane 1: Users & Masters -->
+                        <div id="settings-pane-users" class="settings-pane">
+                            <div id="settings-users-locked" class="card lock-banner hidden">
+                                <div class="fw-700" style="margin-bottom:4px;">Требуются права Администратора</div>
+                                <div class="card-sub" style="margin-bottom:10px;">Добавлять мастеров, создавать логины и назначать пароли может только руководитель СТО (Администратор).</div>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="openRoleModal(false)">Войти как Администратор</button>
+                            </div>
+                            <div id="settings-users-admin">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <div>
+                                            <div class="card-title">Политика входа и сессий</div>
+                                            <div class="card-sub">Обязательный вход по логину/паролю и срок жизни сессии</div>
+                                        </div>
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="revokeAllOtherSessions()">Сбросить все сессии</button>
+                                            <button type="button" class="btn btn-sm btn-primary" onclick="saveSecurityPolicy()">Сохранить политику</button>
+                                        </div>
+                                    </div>
+                                    <div class="grid-2" style="align-items:center;">
+                                        <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;">
+                                            <input type="checkbox" id="sec-require-login" style="accent-color:#d97706;">
+                                            <span>Всегда требовать экран входа при открытии приложения</span>
+                                        </label>
+                                        <div style="display:flex;align-items:center;gap:8px;">
+                                            <label class="field-label" style="margin:0;white-space:nowrap;">Таймаут сессии (ч):</label>
+                                            <input type="number" min="1" max="720" id="sec-session-timeout" class="input mono" style="width:90px;">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card card-flush">
+                                    <div style="padding:14px 16px;border-bottom:1px solid var(--border);" class="card-header">
+                                        <div>
+                                            <div class="card-title">Мастера и учётные записи</div>
+                                            <div class="card-sub">У каждого мастера свой логин и пароль (PBKDF2-SHA256). Администратор создаёт и сбрасывает пароли.</div>
+                                        </div>
+                                        <button type="button" class="btn btn-primary btn-sm" onclick="openCreateUserModal()">+ Добавить мастера</button>
+                                    </div>
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Сотрудник / Мастер</th>
+                                                    <th>Логин</th>
+                                                    <th>Роль</th>
+                                                    <th>Пароль</th>
+                                                    <th>Статус</th>
+                                                    <th class="text-right">Действия</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="settings-users-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pane 2: General & Organization -->
+                        <div id="settings-pane-general" class="settings-pane hidden">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <div>
+                                        <div class="card-title">Реквизиты автосервиса и печатные формы</div>
+                                        <div class="card-sub">Используются в заголовке, смене и при печати заказ-нарядов / отчётов СППР</div>
+                                    </div>
+                                    <button type="button" id="gs-save-btn" class="btn btn-primary btn-sm" onclick="saveGeneralSettings()">Сохранить настройки</button>
+                                </div>
+                                <div id="gs-readonly-note" class="info-note hidden" style="margin-top:0;margin-bottom:12px;">
+                                    Режим просмотра. Изменять реквизиты и системные параметры может только Администратор.
+                                </div>
+                                <div class="modal-grid">
+                                    <div>
+                                        <label class="field-label">Название СТО</label>
+                                        <input type="text" id="gs-company-name" class="input">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Город</label>
+                                        <input type="text" id="gs-company-city" class="input">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Адрес</label>
+                                        <input type="text" id="gs-company-address" class="input">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Телефон</label>
+                                        <input type="text" id="gs-company-phone" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">БИН / Реквизит</label>
+                                        <input type="text" id="gs-company-bin" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">График работы</label>
+                                        <input type="text" id="gs-work-hours" class="input mono" placeholder="09:00–19:00">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Валюта</label>
+                                        <input type="text" id="gs-currency" class="input" style="max-width:100px;">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Нормо-час (ориентир)</label>
+                                        <input type="number" min="0" id="gs-hourly-rate" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Гарантия по умолчанию (дней)</label>
+                                        <input type="number" min="0" max="3650" id="gs-warranty-days" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Заказов на странице</label>
+                                        <select id="gs-page-size" class="select">
+                                            <option value="10">10</option>
+                                            <option value="20">20</option>
+                                            <option value="50">50</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Хранить резервных копий (шт.)</label>
+                                        <input type="number" min="1" max="50" id="gs-backup-keep" class="input mono">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="field-label">Подпись / гарантийный текст в печатном заказ-наряде</label>
+                                    <textarea id="gs-print-footer" rows="2" class="textarea"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header" style="margin-bottom:8px;">
+                                    <div>
+                                        <div class="card-title">Внешний вид интерфейса</div>
+                                        <div class="card-sub">Сохраняется локально для этого устройства</div>
+                                    </div>
+                                </div>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm" onclick="setTheme('light', false)">Светлая тема</button>
+                                    <button type="button" class="btn btn-sm" onclick="setTheme('dark', false)">Тёмная тема</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pane 3: My Profile -->
+                        <div id="settings-pane-profile" class="settings-pane hidden">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <div style="display:flex;align-items:center;gap:12px;">
+                                        <div class="avatar" id="prof-avatar" style="width:40px;height:40px;font-size:14px;">АК</div>
+                                        <div>
+                                            <div class="card-title" id="prof-name">—</div>
+                                            <div class="card-sub" id="prof-meta">—</div>
+                                        </div>
+                                    </div>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm" onclick="openRoleModal(false)">Сменить пользователя</button>
+                                        <button type="button" class="btn btn-sm btn-danger" onclick="logoutCurrentUser()">Выйти</button>
+                                    </div>
+                                </div>
+                                <div class="field-label">Разрешения вашей учётной записи</div>
+                                <div class="perm-list" id="prof-perms"></div>
+                            </div>
+
+                            <div class="card mb-4">
+                                <div class="card-title" style="margin-bottom:4px;">Редактировать профиль</div>
+                                <div class="card-sub" style="margin-bottom:12px;">Обновите ФИО, электронную почту (для восстановления пароля и отчётов), телефон и специализацию.</div>
+                                <div class="modal-grid">
+                                    <div>
+                                        <label class="field-label">ФИО *</label>
+                                        <input type="text" id="prof-edit-name" class="input">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Email *</label>
+                                        <input type="email" id="prof-edit-email" class="input mono" placeholder="user@autoservice.kz">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Телефон</label>
+                                        <input type="text" id="prof-edit-phone" class="input mono" placeholder="+7 701 000-00-00">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Специализация</label>
+                                        <input type="text" id="prof-edit-spec" class="input" placeholder="Механик">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="submitProfileUpdate()">Сохранить профиль</button>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-title" style="margin-bottom:4px;">Смена личного пароля</div>
+                                <div class="card-sub" style="margin-bottom:12px;">Минимум 4 символа. Хранится в SQLite в виде защищённого хэша PBKDF2-SHA256.</div>
+                                <div class="modal-grid" style="max-width:520px;">
+                                    <div id="prof-old-pw-wrap">
+                                        <label class="field-label">Текущий пароль</label>
+                                        <input type="password" id="prof-old-pw" class="input mono" placeholder="Текущий пароль">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Новый пароль (≥4 символов)</label>
+                                        <div class="pass-row">
+                                            <input type="password" id="prof-new-pw" class="input mono" placeholder="Новый пароль">
+                                            <button type="button" class="btn btn-sm" onclick="togglePasswordVisibility('prof-new-pw', this)">Показ.</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="submitOwnPasswordChange()">Обновить пароль</button>
+                            </div>
+                        </div>
+
+                        <!-- Pane 4: SППР & AI -->
+                        <div id="settings-pane-sppr" class="settings-pane hidden">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <div>
+                                        <div class="card-title">Пороги продукционных правил СППР «ЕСЛИ–ТО»</div>
+                                        <div class="card-sub">Хранятся в таблице rules_config в SQLite</div>
+                                    </div>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm" onclick="switchTab('expert');openAhpModal()">Матрица МАИ</button>
+                                        <button type="button" id="set-save-rules-btn" class="btn btn-primary btn-sm" onclick="saveSettingsRulesConfig()">Сохранить пороги</button>
+                                    </div>
+                                </div>
+                                <div class="modal-grid">
+                                    <div>
+                                        <label class="field-label">Правило 1: Пробег &gt; (км)</label>
+                                        <input type="number" min="0" max="1000000" step="5000" id="set-r1-mileage" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Правило 3: Стоимость работ ≥ (₸)</label>
+                                        <input type="number" min="0" max="5000000" step="1000" id="set-r3-cost" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Правило 4: Разница B − C &gt; (балла)</label>
+                                        <input type="number" min="0" max="9" step="0.1" id="set-r4-diff" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Правило 6: Высокий балл ≥ (из 10)</label>
+                                        <input type="number" min="1" max="10" step="0.1" id="set-r6-score" class="input mono">
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Правило 8: Мин. согласованность (%)</label>
+                                        <input type="number" min="0" max="100" step="1" id="set-r8-cons" class="input mono">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <div>
+                                        <div class="card-title">ИИ-поддержка (Google Gemini)</div>
+                                        <div class="card-sub">API-ключ читается только из локального файла .env (в браузер не передаётся)</div>
+                                    </div>
+                                    <span id="set-ai-key-badge" class="badge badge-slate">Проверка...</span>
+                                </div>
+                                <div class="modal-grid">
+                                    <div>
+                                        <label class="field-label">Модель Gemini</label>
+                                        <select id="set-ai-model" class="select mono">
+                                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                                            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                                            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                                            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="field-label">Температура (0.0–1.5)</label>
+                                        <input type="number" min="0" max="1.5" step="0.1" id="set-ai-temp" class="input mono">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="field-label">Системная заметка для ассистента СТО</label>
+                                    <textarea id="set-ai-note" rows="2" class="textarea"></textarea>
+                                </div>
+                                <div class="btn-group">
+                                    <button type="button" id="set-test-ai-btn" class="btn btn-sm" onclick="testSettingsAiConnection()">Проверить связь</button>
+                                    <button type="button" id="set-save-ai-btn" class="btn btn-primary btn-sm" onclick="saveSettingsAiConfig()">Сохранить настройки ИИ</button>
+                                </div>
+                                <div id="set-ai-test-result" class="ai-test-box hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pane 5: System / Backups / Audit -->
+                        <div id="settings-pane-system" class="settings-pane hidden">
+                            <div id="settings-system-locked" class="card lock-banner hidden">
+                                <div class="fw-700" style="margin-bottom:4px;">Требуются права Администратора</div>
+                                <div class="card-sub">Журнал аудита и резервное копирование SQLite доступны только Администратору.</div>
+                            </div>
+                            <div id="settings-system-admin">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <div>
+                                            <div class="card-title">Резервные копии базы данных SQLite</div>
+                                            <div class="card-sub">Безопасное копирование через sqlite3.backup() в папку backups/</div>
+                                        </div>
+                                        <div class="btn-group">
+                                            <span id="sys-onedrive-badge" class="badge badge-slate">—</span>
+                                            <button type="button" class="btn btn-primary btn-sm" onclick="createSettingsBackupNow()">+ Создать бэкап</button>
+                                        </div>
+                                    </div>
+                                    <div id="sys-backups-list" style="max-height:180px;overflow-y:auto;"></div>
+                                </div>
+
+                                <div class="card card-flush mb-4">
+                                    <div style="padding:14px 16px;border-bottom:1px solid var(--border);" class="card-header">
+                                        <div>
+                                            <div class="card-title">Журнал событий (Audit Log)</div>
+                                            <div class="card-sub">Поиск и фильтрация последних 100 действий пользователей</div>
+                                        </div>
+                                        <div class="btn-group">
+                                            <input type="text" id="sys-audit-search" class="input" style="width:170px;padding:4px 8px;font-size:11px;" placeholder="Поиск..." oninput="refreshSettingsAudit()">
+                                            <select id="sys-audit-action" class="select" style="width:155px;padding:4px 8px;font-size:11px;" onchange="refreshSettingsAudit()">
+                                                <option value="">Все действия</option>
+                                                <option value="auth_login">auth_login</option>
+                                                <option value="user_register">user_register</option>
+                                                <option value="order_create">order_create</option>
+                                                <option value="order_update">order_update</option>
+                                                <option value="order_status">order_status</option>
+                                                <option value="sppr_evaluate">sppr_evaluate</option>
+                                                <option value="email_send">email_send</option>
+                                                <option value="password_reset_confirm">password_reset</option>
+                                                <option value="settings_update">settings_update</option>
+                                            </select>
+                                            <button type="button" class="btn btn-sm" onclick="refreshSettingsAudit();refreshSettingsBackups();refreshSettingsOutbox()">Обновить</button>
+                                        </div>
+                                    </div>
+                                    <div class="table-wrap" style="max-height:280px;overflow-y:auto;">
+                                        <table class="data-table">
+                                            <thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Объект</th></tr></thead>
+                                            <tbody id="sys-audit-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <div>
+                                            <div class="card-title">Настройки почты (SMTP)</div>
+                                            <div class="card-sub">Если SMTP не указан, письма и коды восстановления сохраняются локально в logs/outbox/ (.eml)</div>
+                                        </div>
+                                        <button type="button" class="btn btn-primary btn-sm" onclick="saveSmtpSettings()">Сохранить SMTP</button>
+                                    </div>
+                                    <div class="modal-grid">
+                                        <div>
+                                            <label class="field-label">SMTP Host</label>
+                                            <input type="text" id="smtp-host" class="input mono" placeholder="smtp.gmail.com">
+                                        </div>
+                                        <div>
+                                            <label class="field-label">SMTP Port</label>
+                                            <input type="number" id="smtp-port" class="input mono" value="587">
+                                        </div>
+                                        <div>
+                                            <label class="field-label">Логин (SMTP User)</label>
+                                            <input type="text" id="smtp-user" class="input mono" placeholder="user@gmail.com">
+                                        </div>
+                                        <div>
+                                            <label class="field-label">Пароль SMTP <span id="smtp-pw-status" class="text-soft"></span></label>
+                                            <input type="password" id="smtp-password" class="input mono" placeholder="Оставьте пустым, чтобы не менять">
+                                        </div>
+                                        <div>
+                                            <label class="field-label">Адрес отправителя (From)</label>
+                                            <input type="email" id="smtp-from" class="input mono" placeholder="noreply@autoservice.kz">
+                                        </div>
+                                        <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+                                            <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;">
+                                                <input type="checkbox" id="smtp-tls" style="accent-color:#d97706;" checked>
+                                                <span>Использовать TLS (STARTTLS)</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card card-flush">
+                                    <div style="padding:14px 16px;border-bottom:1px solid var(--border);" class="card-header">
+                                        <div>
+                                            <div class="card-title">Журнал отправленных писем</div>
+                                            <div class="card-sub">История отправок отчётов и кодов восстановления (SMTP / локальный outbox)</div>
+                                        </div>
+                                        <button type="button" class="btn btn-sm" onclick="openEmailModal('analytics')">Отправить тест</button>
+                                    </div>
+                                    <div class="table-wrap" style="max-height:220px;overflow-y:auto;">
+                                        <table class="data-table">
+                                            <thead><tr><th>Время</th><th>Получатель</th><th>Тема</th><th>Режим</th></tr></thead>
+                                            <tbody id="sys-outbox-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+    <div id="modal-new" class="modal-bg" onclick="if(event.target===this)closeModal('modal-new')">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Новый заказ-наряд</h2>
+                    <div class="modal-sub">Приёмка автомобиля · поля с * обязательны</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-new')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="modal-grid">
+                <div>
+                    <label class="field-label">Клиент *</label>
+                    <input type="text" id="new-client" class="input" placeholder="Нурлан Сарсембаев">
+                </div>
+                <div>
+                    <label class="field-label">Телефон *</label>
+                    <input type="text" id="new-phone" class="input mono" placeholder="+7 701 452-18-63">
+                </div>
+                <div>
+                    <label class="field-label">Марка и модель *</label>
+                    <input type="text" id="new-car" class="input" placeholder="Toyota RAV4 XA40 · 2017">
+                </div>
+                <div>
+                    <label class="field-label">Госномер * (автопоиск прошлых визитов)</label>
+                    <input type="text" id="new-plate" class="input mono" placeholder="421 KAT 02" oninput="onVehicleLookupInput(this.value)">
+                </div>
+                <div>
+                    <label class="field-label">VIN * (6–17 симв.)</label>
+                    <input type="text" id="new-vin" class="input mono" placeholder="JTMBFREV10D123456" oninput="onVehicleLookupInput(this.value)">
+                </div>
+                <div>
+                    <label class="field-label">Пробег, км *</label>
+                    <input type="number" min="0" id="new-mileage" class="input mono" placeholder="148300">
+                </div>
+                <div>
+                    <label class="field-label">Ответственный мастер *</label>
+                    <select id="new-master" class="select"></select>
+                </div>
+                <div>
+                    <label class="field-label">Уровень бюджета</label>
+                    <select id="new-budget" class="select">
+                        <option>A · Оригинальные детали</option>
+                        <option selected>B · Проверенные аналоги</option>
+                        <option>C · Базовый ремонт</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Плановый срок</label>
+                    <input type="text" id="new-deadline" class="input" placeholder="1–2 д">
+                </div>
+            </div>
+            <div id="vehicle-lookup-box" style="margin-bottom:8px;"></div>
+            <div>
+                <label class="field-label">Заявка клиента / перечень работ</label>
+                <textarea id="new-work" rows="3" class="textarea" placeholder="Замена ступичного подшипника, диагностика подвески..."></textarea>
+            </div>
+            <div class="info-note">Стоимость работ и запчастей можно подставить из прайс-листа или согласовать после диагностики.</div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-new')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitNew()">Создать заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-edit" class="modal-bg" onclick="if(event.target===this)closeModal('modal-edit')">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title" id="edit-title"></h2>
+                    <div class="modal-sub mono" id="edit-subtitle"></div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-edit')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="modal-grid">
+                <div><label class="field-label">Клиент</label><input type="text" id="edit-client" class="input"></div>
+                <div><label class="field-label">Телефон</label><input type="text" id="edit-phone" class="input mono"></div>
+                <div><label class="field-label">Марка и модель</label><input type="text" id="edit-car" class="input"></div>
+                <div><label class="field-label">Госномер</label><input type="text" id="edit-plate" class="input mono"></div>
+                <div><label class="field-label">VIN</label><input type="text" id="edit-vin" class="input mono"></div>
+                <div><label class="field-label">Пробег, км</label><input type="number" min="0" id="edit-mileage" class="input mono"></div>
+                <div><label class="field-label">Ответственный мастер</label><select id="edit-master" class="select"></select></div>
+                <div>
+                    <label class="field-label">Статус заказа</label>
+                    <select id="edit-status" class="select">
+                        <option>Диагностика</option>
+                        <option>В работе</option>
+                        <option>Ожидает запчасти</option>
+                        <option>Готов к выдаче</option>
+                        <option>Выдан и оплачен</option>
+                        <option>Отменён</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Уровень бюджета</label>
+                    <select id="edit-budget" class="select">
+                        <option>A · Оригинальные детали</option>
+                        <option>B · Проверенные аналоги</option>
+                        <option>C · Базовый ремонт</option>
+                    </select>
+                </div>
+                <div><label class="field-label">Срок выполнения</label><input type="text" id="edit-deadline" class="input" placeholder="1–2 д"></div>
+                <div>
+                    <label class="field-label">Способ оплаты</label>
+                    <select id="edit-payment" class="select">
+                        <option>Не оплачен</option>
+                        <option>Наличные</option>
+                        <option>Kaspi / Карта</option>
+                        <option>Безналичный расчёт</option>
+                    </select>
+                </div>
+                <div class="modal-grid" style="margin-bottom:0;gap:8px;">
+                    <div><label class="field-label">Оплачено, ₸</label><input type="number" min="0" id="edit-paid" class="input mono"></div>
+                    <div><label class="field-label">Скидка, %</label><input type="number" min="0" max="100" step="0.5" id="edit-discount" class="input mono" oninput="updateEditTotal()"></div>
+                </div>
+            </div>
+            <div class="cost-box">
+                <div class="card-header" style="margin-bottom:8px;">
+                    <div class="fw-700" style="font-size:12px;">Смета заказа (многопозиционная)</div>
+                    <div class="btn-group">
+                        <select id="edit-price-pick" class="select" style="width:200px;padding:3px 6px;font-size:11px;" onchange="applyPricelistToEdit()"></select>
+                        <button type="button" class="btn btn-sm" onclick="addEditItem('work')">+ Работа</button>
+                        <button type="button" class="btn btn-sm" onclick="addEditItem('part')">+ Запчасть</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th style="width:92px;">Тип</th><th>Описание</th><th style="width:68px;" class="text-center">Кол-во</th><th style="width:98px;" class="text-right">Цена</th><th style="width:90px;" class="text-right">Сумма</th><th style="width:32px;"></th></tr></thead>
+                        <tbody id="edit-items-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="cost-total">
+                    <span>Итого к оплате (с учётом скидки)</span>
+                    <span class="mono" style="font-size:15px;" id="edit-total"></span>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-edit')">Отмена</button>
+                <div class="btn-group">
+                    <button class="btn" onclick="printSelectedOrder()">Чек PDF</button>
+                    <button class="btn btn-primary" onclick="submitEdit()">Сохранить изменения</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-pricelist-new" class="modal-bg" onclick="if(event.target===this)closeModal('modal-pricelist-new')">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title" id="pl-modal-title">Новая позиция прайс-листа</h2>
+                    <div class="modal-sub">Сохраняется в SQLite вместе с остатками склада</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-pricelist-new')" aria-label="Закрыть">✕</button>
+            </div>
+            <input type="hidden" id="pl-edit-id" value="">
+            <div class="modal-grid">
+                <div>
+                    <label class="field-label">Категория *</label>
+                    <select id="pl-category" class="select">
+                        <option>Тормозная система</option>
+                        <option>Ходовая часть</option>
+                        <option>Плановое ТО</option>
+                        <option>Двигатель и электрика</option>
+                    </select>
+                </div>
+                <div><label class="field-label">Норма времени</label><input type="text" id="pl-duration" class="input" placeholder="1–2 ч"></div>
+            </div>
+            <div class="mb-3"><label class="field-label">Название работы *</label><input type="text" id="pl-name" class="input" placeholder="Замена передних рычагов"></div>
+            <div class="mb-3"><label class="field-label">Состав комплектующих</label><input type="text" id="pl-parts-hint" class="input" placeholder="Рычаги (2 шт.), болты крепления"></div>
+            <div class="modal-grid">
+                <div><label class="field-label">Стоимость работ, ₸</label><input type="number" min="0" id="pl-work-cost" class="input mono" value="15000"></div>
+                <div><label class="field-label">Запчасти A · OEM, ₸</label><input type="number" min="0" id="pl-a-cost" class="input mono" value="50000"></div>
+                <div><label class="field-label">Запчасти B · Аналог, ₸</label><input type="number" min="0" id="pl-b-cost" class="input mono" value="30000"></div>
+                <div><label class="field-label">Запчасти C · База, ₸</label><input type="number" min="0" id="pl-c-cost" class="input mono" value="18000"></div>
+            </div>
+            <div class="grid-3">
+                <div><label class="field-label">Остаток A (шт.)</label><input type="number" min="0" id="pl-stock-a" class="input mono" value="2"></div>
+                <div><label class="field-label">Остаток B (шт.)</label><input type="number" min="0" id="pl-stock-b" class="input mono" value="6"></div>
+                <div><label class="field-label">Остаток C (шт.)</label><input type="number" min="0" id="pl-stock-c" class="input mono" value="8"></div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-pricelist-new')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitPricelistNew()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-confirm" class="modal-bg" onclick="if(event.target===this)resolveConfirm(false)">
+        <div class="modal-box modal-box-sm">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title" id="confirm-title">Подтверждение</h2>
+                </div>
+                <button class="btn-icon" onclick="resolveConfirm(false)" aria-label="Закрыть">✕</button>
+            </div>
+            <div id="confirm-message" style="font-size:13px; color:#334155; line-height:1.5;"></div>
+            <div class="modal-foot">
+                <button class="btn" onclick="resolveConfirm(false)">Отмена</button>
+                <button class="btn btn-danger" onclick="resolveConfirm(true)" id="confirm-ok-btn">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= AHP (Saaty) MODAL ================= -->
+    <div id="modal-ahp" class="modal-bg" onclick="if(event.target===this)closeModal('modal-ahp')">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Метод анализа иерархий (МАИ / Саати)</h2>
+                    <div class="modal-sub">Попарное сравнение критериев по шкале 1–9 · Проверка отношения согласованности CR &lt; 10%</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-ahp')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="info-note" style="margin-top:0;margin-bottom:10px;">
+                Как заполнять: число <b>k &gt; 1</b> означает, что критерий в <b>строке</b> важнее критерия в <b>столбце</b> в k раз.
+                Дробь <b>1/k</b> означает обратное. Нижний треугольник заполняется автоматически (1/x).
+            </div>
+            <div class="table-wrap" id="ahp-matrix-container"></div>
+            <div class="ahp-summary" id="ahp-summary"></div>
+            <div id="ahp-result-weights" class="mb-3"></div>
+            <div class="modal-foot">
+                <button class="btn" onclick="resetAhpMatrix()">Сбросить (равные)</button>
+                <div class="btn-group">
+                    <button class="btn" onclick="closeModal('modal-ahp')">Отмена</button>
+                    <button class="btn btn-primary" onclick="applyAhpWeights()">Применить веса в СППР</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= RULES CONFIG MODAL ================= -->
+    <div id="modal-rules" class="modal-bg" onclick="if(event.target===this)closeModal('modal-rules')">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Пороги продукционных правил «ЕСЛИ–ТО»</h2>
+                    <div class="modal-sub">Настройка базы знаний (доступно роли «Администратор» · хранится в SQLite)</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-rules')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="modal-grid">
+                <div>
+                    <label class="field-label">Правило 1: Пробег &gt; (км)</label>
+                    <input type="number" min="0" max="1000000" step="5000" id="cfg-r1-mileage" class="input mono">
+                </div>
+                <div>
+                    <label class="field-label">Правило 3: Стоимость работ ≥ (₸)</label>
+                    <input type="number" min="0" max="5000000" step="1000" id="cfg-r3-cost" class="input mono">
+                </div>
+                <div>
+                    <label class="field-label">Правило 4: Разница B − C &gt; (балла)</label>
+                    <input type="number" min="0" max="9" step="0.1" id="cfg-r4-diff" class="input mono">
+                </div>
+                <div>
+                    <label class="field-label">Правило 6: Высокий балл ≥ (из 10)</label>
+                    <input type="number" min="1" max="10" step="0.1" id="cfg-r6-score" class="input mono">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="field-label">Правило 8: Минимальная согласованность комиссии (%)</label>
+                <input type="number" min="0" max="100" step="1" id="cfg-r8-cons" class="input mono">
+            </div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-rules')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitRulesConfig()">Сохранить пороги</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= AUTH / USER LOGIN MODAL ================= -->
+    <div id="modal-role" class="modal-bg" onclick="if(event.target===this && !loginModalLocked)closeModal('modal-role')">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Вход и смена пользователя</h2>
+                    <div class="modal-sub">Выберите мастера/сотрудника или введите логин и личный пароль</div>
+                </div>
+                <button id="role-modal-close" class="btn-icon" onclick="closeModal('modal-role')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="user-cards-grid mb-3" id="role-cards"></div>
+            <div class="modal-grid">
+                <div>
+                    <label class="field-label">Логин или Email</label>
+                    <input type="text" id="login-username-input" class="input mono" placeholder="admin / user@autoservice.kz" onkeydown="if(event.key==='Enter')submitLoginForm()">
+                </div>
+                <div>
+                    <label class="field-label">Пароль (если установлен)</label>
+                    <div class="pass-row">
+                        <input type="password" id="login-password-input" class="input mono" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')submitLoginForm()">
+                        <button type="button" class="btn btn-sm" onclick="togglePasswordVisibility('login-password-input', this)">Показ.</button>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;">
+                <button type="button" class="btn-icon" style="color:var(--accent);font-weight:600;" onclick="openRegisterModal()">Регистрация нового сотрудника</button>
+                <button type="button" class="btn-icon" style="color:var(--text-muted);" onclick="openForgotPasswordModal()">Забыли пароль?</button>
+            </div>
+            <div class="modal-foot">
+                <button type="button" id="role-modal-logout" class="btn btn-danger hidden" onclick="logoutCurrentUser()">Выйти</button>
+                <div class="btn-group" style="margin-left:auto;">
+                    <button type="button" id="role-modal-cancel" class="btn" onclick="closeModal('modal-role')">Отмена</button>
+                    <button type="button" class="btn btn-primary" onclick="submitLoginForm()">Войти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= REGISTER MODAL ================= -->
+    <div id="modal-register" class="modal-bg" onclick="if(event.target===this)closeModal('modal-register')">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Регистрация сотрудника</h2>
+                    <div class="modal-sub">Создание личной учётной записи с проверкой уникальности Email</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-register')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="modal-grid">
+                <div>
+                    <label class="field-label">ФИО *</label>
+                    <input type="text" id="reg-name" class="input" placeholder="Иван Сергеев">
+                </div>
+                <div>
+                    <label class="field-label">Email *</label>
+                    <input type="email" id="reg-email" class="input mono" placeholder="ivan@autoservice.kz">
+                </div>
+                <div>
+                    <label class="field-label">Логин (необязательно)</label>
+                    <input type="text" id="reg-username" class="input mono" placeholder="ivan_sergeev">
+                </div>
+                <div>
+                    <label class="field-label">Специализация</label>
+                    <input type="text" id="reg-specialty" class="input" value="Механик">
+                </div>
+                <div>
+                    <label class="field-label">Пароль * (≥4 символов)</label>
+                    <input type="password" id="reg-password" class="input mono" placeholder="Пароль">
+                </div>
+                <div>
+                    <label class="field-label">Подтверждение пароля *</label>
+                    <input type="password" id="reg-confirm" class="input mono" placeholder="Повторите пароль" onkeydown="if(event.key==='Enter')submitRegisterForm()">
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-register')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitRegisterForm()">Зарегистрироваться</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FORGOT PASSWORD MODAL ================= -->
+    <div id="modal-forgot-pass" class="modal-bg" onclick="if(event.target===this)closeModal('modal-forgot-pass')">
+        <div class="modal-box modal-box-sm">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Восстановление пароля</h2>
+                    <div class="modal-sub">Одноразовый 6-значный код на Email (действует 15 минут)</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-forgot-pass')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="mb-3">
+                <label class="field-label">Email учётной записи *</label>
+                <div class="pass-row">
+                    <input type="email" id="fp-email" class="input mono" placeholder="admin@autoservice.kz">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="requestResetCode()">Отправить код</button>
+                </div>
+            </div>
+            <div id="fp-status-box" class="ai-test-box hidden mb-3"></div>
+            <div class="mb-3">
+                <label class="field-label">Код подтверждения (6 цифр)</label>
+                <input type="text" id="fp-code" class="input mono" placeholder="123456">
+            </div>
+            <div class="modal-grid">
+                <div>
+                    <label class="field-label">Новый пароль (≥4)</label>
+                    <input type="password" id="fp-new-pass" class="input mono" placeholder="Новый пароль">
+                </div>
+                <div>
+                    <label class="field-label">Повторите пароль</label>
+                    <input type="password" id="fp-confirm-pass" class="input mono" placeholder="Повтор" onkeydown="if(event.key==='Enter')submitForgotPasswordReset()">
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-forgot-pass')">Закрыть</button>
+                <button class="btn btn-primary" onclick="submitForgotPasswordReset()">Сбросить пароль</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SEND EMAIL REPORT MODAL ================= -->
+    <div id="modal-send-email" class="modal-bg" onclick="if(event.target===this)closeModal('modal-send-email')">
+        <div class="modal-box modal-box-sm">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Отправка отчёта на Email</h2>
+                    <div class="modal-sub">SMTP или безопасное локальное сохранение (.eml в logs/outbox/)</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-send-email')" aria-label="Закрыть">✕</button>
+            </div>
+            <input type="hidden" id="em-entity-id" value="">
+            <div class="mb-3">
+                <label class="field-label">Тип отчёта</label>
+                <select id="em-report-type" class="select">
+                    <option value="order">Заказ-наряд</option>
+                    <option value="evaluation">Заключение СППР</option>
+                    <option value="analytics">Сводка аналитики СТО</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="field-label">Email получателя *</label>
+                <input type="email" id="em-recipient" class="input mono" placeholder="client@example.com">
+            </div>
+            <div class="mb-3">
+                <label class="field-label">Комментарий к письму</label>
+                <textarea id="em-note" rows="2" class="textarea" placeholder="Необязательный комментарий..."></textarea>
+            </div>
+            <div id="em-status-box" class="ai-test-box hidden mb-3"></div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-send-email')">Закрыть</button>
+                <button class="btn btn-primary" onclick="submitSendEmailReport()">Отправить отчёт</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CREATE / EDIT USER & MASTER MODAL ================= -->
+    <div id="modal-user-form" class="modal-bg" onclick="if(event.target===this)closeModal('modal-user-form')">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title" id="uf-modal-title">Новый мастер / сотрудник</h2>
+                    <div class="modal-sub" id="uf-modal-sub">Создание карточки мастера и учётной записи</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-user-form')" aria-label="Закрыть">✕</button>
+            </div>
+            <input type="hidden" id="uf-edit-id" value="">
+            <div class="modal-grid">
+                <div>
+                    <label class="field-label">ФИО *</label>
+                    <input type="text" id="uf-name" class="input" placeholder="Иван Сергеев" oninput="onUserNameAutoSlug()">
+                </div>
+                <div>
+                    <label class="field-label">Логин для входа</label>
+                    <input type="text" id="uf-username" class="input mono" placeholder="ivan_sergeev" oninput="this.dataset.touched='1'">
+                </div>
+                <div>
+                    <label class="field-label">Роль доступа</label>
+                    <select id="uf-role" class="select">
+                        <option value="mechanic">Механик (цех и СППР)</option>
+                        <option value="reception">Приёмщик (заказы и СППР)</option>
+                        <option value="admin">Администратор (полный доступ)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Специализация</label>
+                    <input type="text" id="uf-specialty" class="input" placeholder="Электрик / Ходовик / Диагност">
+                </div>
+                <div>
+                    <label class="field-label">Email</label>
+                    <input type="email" id="uf-email" class="input mono" placeholder="master@autoservice.kz">
+                </div>
+                <div>
+                    <label class="field-label">Телефон</label>
+                    <input type="text" id="uf-phone" class="input mono" placeholder="+7 701 000-00-00">
+                </div>
+                <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;">
+                        <input type="checkbox" id="uf-is-master" style="accent-color:#d97706;" checked>
+                        <span>Показывать в списке мастеров цеха</span>
+                    </label>
+                </div>
+            </div>
+            <div id="uf-password-wrap" class="mb-3">
+                <label class="field-label">Личный пароль (≥4 символов, можно оставить пустым)</label>
+                <div class="pass-row">
+                    <input type="text" id="uf-password" class="input mono" placeholder="Задайте пароль или сгенерируйте">
+                    <button type="button" class="btn btn-sm" onclick="generateUserFormPassword()">Сгенерировать</button>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-user-form')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitUserForm()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN RESET USER PASSWORD MODAL ================= -->
+    <div id="modal-reset-pass" class="modal-bg" onclick="if(event.target===this)closeModal('modal-reset-pass')">
+        <div class="modal-box modal-box-sm">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Назначить новый пароль</h2>
+                    <div class="modal-sub" id="rp-user-label">—</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-reset-pass')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="mb-3">
+                <label class="field-label">Новый пароль (минимум 4 символа)</label>
+                <div class="pass-row">
+                    <input type="text" id="rp-new-password" class="input mono" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')submitResetPassword()">
+                    <button type="button" class="btn btn-sm" onclick="generateResetPassword()">Генер.</button>
+                    <button type="button" class="btn btn-sm" onclick="copyResetPassword()">Коп.</button>
+                </div>
+            </div>
+            <div class="info-note" style="margin-top:0;">После сохранения все старые сессии этого сотрудника будут завершены.</div>
+            <div class="modal-foot">
+                <button class="btn" onclick="closeModal('modal-reset-pass')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitResetPassword()">Сохранить пароль</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN OPS MODAL (Audit, Backups, Masters) ================= -->
+    <div id="modal-admin-ops" class="modal-bg" onclick="if(event.target===this)closeModal('modal-admin-ops')">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title">Администрирование: Аудит, Бэкапы БД и Мастера</h2>
+                    <div class="modal-sub">Только для роли «Администратор» · SQLite WAL</div>
+                </div>
+                <button class="btn-icon" onclick="closeModal('modal-admin-ops')" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="grid-2 mb-4">
+                <div class="cost-box" style="margin-top:0;">
+                    <div class="card-header" style="margin-bottom:8px;">
+                        <div class="fw-700" style="font-size:12px;">Резервные копии SQLite</div>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="createBackupNow()">+ Создать бэкап</button>
+                    </div>
+                    <div id="backups-list" style="max-height:140px;overflow-y:auto;"></div>
+                </div>
+                <div class="cost-box" style="margin-top:0;">
+                    <div class="fw-700" style="font-size:12px;margin-bottom:8px;">Справочник мастеров</div>
+                    <div style="display:flex;gap:6px;margin-bottom:8px;">
+                        <input type="text" id="new-master-name" class="input" placeholder="ФИО мастера">
+                        <input type="text" id="new-master-spec" class="input" placeholder="Специализация">
+                        <button type="button" class="btn btn-sm btn-primary" onclick="addMasterFromAdmin()">+</button>
+                    </div>
+                    <div id="masters-admin-list" style="max-height:110px;overflow-y:auto;"></div>
+                </div>
+            </div>
+            <div class="fw-700 mb-3" style="font-size:12px;">Журнал событий (Audit Log)</div>
+            <div class="table-wrap" style="max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;">
+                <table class="data-table">
+                    <thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Объект</th></tr></thead>
+                    <tbody id="audit-tbody"></tbody>
+                </table>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" onclick="refreshAuditLog();refreshBackupsList()">Обновить</button>
+                <button class="btn btn-primary" onclick="closeModal('modal-admin-ops')">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= COMMAND PALETTE (Ctrl+K) ================= -->
+    <div id="modal-cmdk" class="modal-bg" onclick="if(event.target===this)closeModal('modal-cmdk')">
+        <div class="modal-box cmdk-box">
+            <div class="cmdk-search-row">
+                <span style="color:var(--text-soft);font-size:15px;">⌕</span>
+                <input type="text" id="cmdk-input" class="cmdk-input" placeholder="Перейти к разделу, найти заказ #1001, услугу или действие..." oninput="renderCmdkList()" onkeydown="onCmdkKeydown(event)">
+                <span class="badge badge-slate mono" style="font-size:10px;">ESC</span>
+            </div>
+            <div class="cmdk-list" id="cmdk-list"></div>
+            <div class="cmdk-foot">
+                <span>↑↓ навигация · Enter открыть</span>
+                <span>AutoService Command Palette</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= AI SUPPORT ASSISTANT ================= -->
+    <button type="button" id="support-fab" class="support-fab" onclick="toggleSupportDrawer()" title="Открыть ИИ-помощника поддержки">
+        <span id="support-fab-dot" class="support-fab-dot"></span>
+        <span>ИИ-Поддержка</span>
+    </button>
+
+    <aside id="support-drawer" class="support-drawer hidden" aria-label="ИИ-помощник службы поддержки">
+        <div class="support-head">
+            <div>
+                <div class="support-head-title"><span id="support-head-dot" class="support-fab-dot"></span>ИИ-Поддержка СТО</div>
+                <div class="support-head-sub" id="support-status-sub">Google Gemini · онлайн</div>
+            </div>
+            <div class="support-head-btns">
+                <button type="button" class="support-head-btn" onclick="clearSupportChat()" title="Очистить переписку">Очистить</button>
+                <button type="button" class="support-head-btn" onclick="toggleSupportDrawer(false)" aria-label="Закрыть">✕</button>
+            </div>
+        </div>
+        <div class="support-chips">
+            <button type="button" class="support-chip" onclick="sendSupportMessage('Стук справа при повороте — что проверить и сколько примерно выйдет?')">Стук при повороте</button>
+            <button type="button" class="support-chip" onclick="sendSupportMessage('Сравни варианты A, B и C для заказа #1001')">Сравни A/B/C для #1001</button>
+            <button type="button" class="support-chip" onclick="sendSupportMessage('Составь вежливое сообщение клиенту #1003 о статусе запчастей')">Сообщение клиенту #1003</button>
+            <button type="button" class="support-chip" onclick="sendSupportMessage('Сделай краткий отчёт по текущей смене и нагрузке мастеров')">Отчёт по смене</button>
+            <button type="button" class="support-chip" onclick="sendSupportMessage('Помоги аргументировать клиенту, почему аналог B выгоднее дешёвого C')">Аргументы для B vs C</button>
+        </div>
+        <div id="support-messages" class="support-messages"></div>
+        <div class="support-input-bar">
+            <input type="text" id="support-input" class="input" placeholder="Задайте любой вопрос по ситуации на СТО..." onkeydown="if(event.key==='Enter')sendSupportMessage()">
+            <button type="button" id="support-send-btn" class="btn btn-primary" onclick="sendSupportMessage()">Отправить</button>
+        </div>
+    </aside>
+
+    <div id="toast-container"></div>
+    <div id="print-sheet"></div>
+
+</body>
+</html>
